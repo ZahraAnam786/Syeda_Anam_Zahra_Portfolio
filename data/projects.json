@@ -3,7 +3,7 @@
     {
       "id": "conversational-ai",
       "title": "Conversational AI Voice Agent",
-      "summary": "A voice banking assistant built with LangChain, LangGraph and Google Gemini. Customers can type, send a voice message or talk hands-free in a live call. The agent asks for their full name and 13-digit CNIC, verifies them against a SQLite database through a tool, and tells them their balance. Replies stream in and are spoken from the first sentence, and the customer can interrupt the agent by talking over it.",
+      "summary": "A voice banking assistant built with LangChain, LangGraph and Google Gemini. Customers type, send a voice message or talk hands-free in a live call. The agent checks their name and CNIC through a database tool, reads out the balance, and stops speaking when interrupted.",
       "lead": "A bank assistant you can talk to like a phone call. It verifies the customer by name and CNIC, reads out the balance, and stops speaking the moment you talk over it.",
       "tech": [
         "Python",
