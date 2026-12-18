@@ -1,286 +1,6 @@
 {
   "projects": [
     {
-      "id": "multi-agent-planner",
-      "title": "Multi-Agent Event Planning Assistant",
-      "summary": "A multi-agent event planner built with CrewAI and Google Gemini. An Event Manager agent delegates to four specialists (venue, catering, budget and schedule). The agents work through search tools, and plain Python code re-checks the final plan. It comes with a FastAPI backend and a responsive web interface with light and dark modes.",
-      "lead": "An AI planning team that finds the venue and menu, prices the whole event, builds the day's agenda, and double-checks every detail before calling the plan ready.",
-      "tech": [
-        "Python",
-        "CrewAI",
-        "Google Gemini",
-        "FastAPI",
-        "Uvicorn",
-        "HTML, CSS and JavaScript"
-      ],
-      "tint": "#5B3FD6",
-      "links": {
-        "live": "",
-        "code": ""
-      },
-      "cover": [
-        {
-          "src": "assets/img/agent-planner-home-1440.jpg",
-          "label": "Light theme",
-          "crop": "plain",
-          "w": 1440,
-          "h": 900,
-          "alt": "Multi-agent Event Planner web app with the event details form, a live cost estimate and the planning team of five agents"
-        },
-        {
-          "src": "assets/img/agent-planner-plan-dark-1440.jpg",
-          "label": "Dark theme",
-          "crop": "fit-top",
-          "w": 1440,
-          "h": 1442,
-          "alt": "The same Event Planner web app in the dark theme"
-        }
-      ],
-      "sections": [
-        {
-          "id": "overview",
-          "title": "Overview",
-          "sub": "What it does",
-          "icon": "uil-info-circle",
-          "blocks": [
-            {
-              "type": "p",
-              "text": "Planning even a one-day event means matching a venue, meals, equipment, a budget and a timetable. This project automates that with a team of AI agents."
-            },
-            {
-              "type": "p",
-              "text": "You enter the city, date, number of guests, budget, hours, vegetarian meals and equipment needs. An Event Manager agent then delegates the work to four specialist agents:"
-            },
-            {
-              "type": "points",
-              "items": [
-                {
-                  "title": "Venue Specialist",
-                  "text": "Finds venues with enough capacity, the right facilities and availability on that date."
-                },
-                {
-                  "title": "Catering Specialist",
-                  "text": "Picks standard and vegetarian meal packages that meet their minimum order sizes."
-                },
-                {
-                  "title": "Budget Analyst",
-                  "text": "Prices the venue, meals and equipment rentals, adds a 10% contingency, and checks the total against the budget."
-                },
-                {
-                  "title": "Schedule Planner",
-                  "text": "Builds a timed agenda that fits inside the event window with no overlaps."
-                }
-              ]
-            },
-            {
-              "type": "shots",
-              "layout": "one",
-              "items": [
-                {
-                  "src": "assets/img/agent-planner-home.png",
-                  "caption": "Event form, live estimate and the planning team",
-                  "alt": "Event Planner web app with the event details form, a live cost estimate bar and the five agents of the planning team",
-                  "w": 2880,
-                  "h": 1800,
-                  "crop": "plain"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "app",
-          "title": "The app",
-          "sub": "Three ways to plan",
-          "icon": "uil-desktop",
-          "blocks": [
-            {
-              "type": "p",
-              "text": "Quick check finds the lowest-cost plan instantly, with no AI. Create plan runs the full agent team. Build it yourself lets you pick your own venue and menus and see the quote and checks update live."
-            },
-            {
-              "type": "shots",
-              "layout": "grid",
-              "items": [
-                {
-                  "src": "assets/img/agent-planner-plan.png",
-                  "caption": "Plan result with quote and checks",
-                  "alt": "A finished plan with an itemized quote showing subtotal, 10% contingency, total and money left over, next to a summary of how the plan was checked",
-                  "w": 2880,
-                  "h": 2884,
-                  "crop": "plain"
-                },
-                {
-                  "src": "assets/img/agent-planner-plan-dark.png",
-                  "caption": "Plan result in dark mode",
-                  "alt": "The same finished plan shown in the dark theme",
-                  "w": 2880,
-                  "h": 2884,
-                  "crop": "plain"
-                }
-              ]
-            },
-            {
-              "type": "shots",
-              "layout": "one",
-              "items": [
-                {
-                  "src": "assets/img/agent-planner-build.png",
-                  "caption": "Build it yourself",
-                  "alt": "Build it yourself mode with venue and menu options to pick from and an editable agenda that checks for overlaps",
-                  "w": 2880,
-                  "h": 4000,
-                  "crop": "plain"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "guardrails",
-          "title": "Guardrails",
-          "sub": "The AI does not approve its own work",
-          "icon": "uil-shield-check",
-          "blocks": [
-            {
-              "type": "p",
-              "text": "The key design idea is that the AI is not trusted to approve its own work. The important rules are enforced in code:"
-            },
-            {
-              "type": "points",
-              "items": [
-                {
-                  "text": "All money is calculated with exact decimal arithmetic and ROUND_HALF_UP rounding."
-                },
-                {
-                  "text": "The search tools reject any city or date that differs from the request, so an agent cannot invent one."
-                },
-                {
-                  "text": "The manager gets at most three budget revisions."
-                },
-                {
-                  "text": "A plan is only labelled \"feasible\" after Python re-validates the final selection."
-                },
-                {
-                  "text": "A plan is only called \"impossible\" if an exhaustive search of every venue and menu combination confirms it."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "features",
-          "title": "Features",
-          "icon": "uil-list-ul",
-          "blocks": [
-            {
-              "type": "points",
-              "items": [
-                {
-                  "text": "Multi-agent team with a manager that delegates to specialists (CrewAI hierarchical process)"
-                },
-                {
-                  "text": "Instant \"Quick check\" mode that finds the lowest-cost plan with no AI"
-                },
-                {
-                  "text": "\"Create plan\" mode that runs the full agent team"
-                },
-                {
-                  "text": "\"Build it yourself\" mode to pick your own venue and menus and see the quote and checks update live"
-                },
-                {
-                  "text": "Itemized quote with subtotal, 10% contingency, total and money left over"
-                },
-                {
-                  "text": "Editable agenda with validation of times, the event window and overlaps"
-                },
-                {
-                  "text": "Live estimate bar showing the lowest possible cost against your budget"
-                },
-                {
-                  "text": "Light and dark themes, and print or save as PDF"
-                },
-                {
-                  "text": "Six built-in test scenarios, including impossible ones (venue too small, no availability, too much equipment requested)"
-                },
-                {
-                  "text": "Every run is logged with every tool call, delegation and the final report, as evidence of how the plan was reached"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "stack",
-          "title": "Tech stack",
-          "icon": "uil-layer-group",
-          "blocks": [
-            {
-              "type": "rows",
-              "items": [
-                {
-                  "label": "Language",
-                  "value": "Python 3.11+"
-                },
-                {
-                  "label": "AI agents",
-                  "value": "CrewAI (hierarchical process, manager agent, custom tools)"
-                },
-                {
-                  "label": "LLM",
-                  "value": "Google Gemini (via LiteLLM model IDs)"
-                },
-                {
-                  "label": "Backend and API",
-                  "value": "FastAPI with interactive API docs, served by Uvicorn"
-                },
-                {
-                  "label": "Frontend",
-                  "value": "Plain HTML, CSS and JavaScript in a single page, with no framework"
-                },
-                {
-                  "label": "Data",
-                  "value": "CSV and JSON datasets (12 venues, 9 catering packages, 9 equipment records)"
-                },
-                {
-                  "label": "Tooling",
-                  "value": "uv for dependency management, python-dotenv for configuration"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "shows",
-          "title": "What this project shows",
-          "nav": false,
-          "blocks": [
-            {
-              "type": "points",
-              "items": [
-                {
-                  "text": "Designing agentic AI systems with delegation, tools and guardrails"
-                },
-                {
-                  "text": "Combining LLM reasoning with deterministic validation, so results can be verified"
-                },
-                {
-                  "text": "Building an API-first backend with background jobs and live progress polling"
-                },
-                {
-                  "text": "Writing a clean, accessible interface without a front-end framework"
-                },
-                {
-                  "text": "Auditability: structured logs that prove what each agent did"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "added": "2026-11-18"
-    },
-    {
       "id": "conversational-ai",
       "title": "Conversational AI Voice Agent",
       "summary": "A voice banking assistant built with LangChain, LangGraph and Google Gemini. Customers type, send a voice message or talk hands-free in a live call. The agent checks their name and CNIC through a database tool, reads out the balance, and stops speaking when interrupted.",
@@ -627,6 +347,286 @@
         }
       ],
       "added": "2026-12-18"
+    },
+    {
+      "id": "multi-agent-planner",
+      "title": "Multi-Agent Event Planning Assistant",
+      "summary": "A multi-agent event planner built with CrewAI and Google Gemini. An Event Manager agent delegates to four specialists (venue, catering, budget and schedule). The agents work through search tools, and plain Python code re-checks the final plan. It comes with a FastAPI backend and a responsive web interface with light and dark modes.",
+      "lead": "An AI planning team that finds the venue and menu, prices the whole event, builds the day's agenda, and double-checks every detail before calling the plan ready.",
+      "tech": [
+        "Python",
+        "CrewAI",
+        "Google Gemini",
+        "FastAPI",
+        "Uvicorn",
+        "HTML, CSS and JavaScript"
+      ],
+      "tint": "#5B3FD6",
+      "links": {
+        "live": "",
+        "code": ""
+      },
+      "cover": [
+        {
+          "src": "assets/img/agent-planner-home-1440.jpg",
+          "label": "Light theme",
+          "crop": "plain",
+          "w": 1440,
+          "h": 900,
+          "alt": "Multi-agent Event Planner web app with the event details form, a live cost estimate and the planning team of five agents"
+        },
+        {
+          "src": "assets/img/agent-planner-plan-dark-1440.jpg",
+          "label": "Dark theme",
+          "crop": "fit-top",
+          "w": 1440,
+          "h": 1442,
+          "alt": "The same Event Planner web app in the dark theme"
+        }
+      ],
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Overview",
+          "sub": "What it does",
+          "icon": "uil-info-circle",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Planning even a one-day event means matching a venue, meals, equipment, a budget and a timetable. This project automates that with a team of AI agents."
+            },
+            {
+              "type": "p",
+              "text": "You enter the city, date, number of guests, budget, hours, vegetarian meals and equipment needs. An Event Manager agent then delegates the work to four specialist agents:"
+            },
+            {
+              "type": "points",
+              "items": [
+                {
+                  "title": "Venue Specialist",
+                  "text": "Finds venues with enough capacity, the right facilities and availability on that date."
+                },
+                {
+                  "title": "Catering Specialist",
+                  "text": "Picks standard and vegetarian meal packages that meet their minimum order sizes."
+                },
+                {
+                  "title": "Budget Analyst",
+                  "text": "Prices the venue, meals and equipment rentals, adds a 10% contingency, and checks the total against the budget."
+                },
+                {
+                  "title": "Schedule Planner",
+                  "text": "Builds a timed agenda that fits inside the event window with no overlaps."
+                }
+              ]
+            },
+            {
+              "type": "shots",
+              "layout": "one",
+              "items": [
+                {
+                  "src": "assets/img/agent-planner-home.png",
+                  "caption": "Event form, live estimate and the planning team",
+                  "alt": "Event Planner web app with the event details form, a live cost estimate bar and the five agents of the planning team",
+                  "w": 2880,
+                  "h": 1800,
+                  "crop": "plain"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "app",
+          "title": "The app",
+          "sub": "Three ways to plan",
+          "icon": "uil-desktop",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Quick check finds the lowest-cost plan instantly, with no AI. Create plan runs the full agent team. Build it yourself lets you pick your own venue and menus and see the quote and checks update live."
+            },
+            {
+              "type": "shots",
+              "layout": "grid",
+              "items": [
+                {
+                  "src": "assets/img/agent-planner-plan.png",
+                  "caption": "Plan result with quote and checks",
+                  "alt": "A finished plan with an itemized quote showing subtotal, 10% contingency, total and money left over, next to a summary of how the plan was checked",
+                  "w": 2880,
+                  "h": 2884,
+                  "crop": "plain"
+                },
+                {
+                  "src": "assets/img/agent-planner-plan-dark.png",
+                  "caption": "Plan result in dark mode",
+                  "alt": "The same finished plan shown in the dark theme",
+                  "w": 2880,
+                  "h": 2884,
+                  "crop": "plain"
+                }
+              ]
+            },
+            {
+              "type": "shots",
+              "layout": "one",
+              "items": [
+                {
+                  "src": "assets/img/agent-planner-build.png",
+                  "caption": "Build it yourself",
+                  "alt": "Build it yourself mode with venue and menu options to pick from and an editable agenda that checks for overlaps",
+                  "w": 2880,
+                  "h": 4000,
+                  "crop": "plain"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "guardrails",
+          "title": "Guardrails",
+          "sub": "The AI does not approve its own work",
+          "icon": "uil-shield-check",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The key design idea is that the AI is not trusted to approve its own work. The important rules are enforced in code:"
+            },
+            {
+              "type": "points",
+              "items": [
+                {
+                  "text": "All money is calculated with exact decimal arithmetic and ROUND_HALF_UP rounding."
+                },
+                {
+                  "text": "The search tools reject any city or date that differs from the request, so an agent cannot invent one."
+                },
+                {
+                  "text": "The manager gets at most three budget revisions."
+                },
+                {
+                  "text": "A plan is only labelled \"feasible\" after Python re-validates the final selection."
+                },
+                {
+                  "text": "A plan is only called \"impossible\" if an exhaustive search of every venue and menu combination confirms it."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "features",
+          "title": "Features",
+          "icon": "uil-list-ul",
+          "blocks": [
+            {
+              "type": "points",
+              "items": [
+                {
+                  "text": "Multi-agent team with a manager that delegates to specialists (CrewAI hierarchical process)"
+                },
+                {
+                  "text": "Instant \"Quick check\" mode that finds the lowest-cost plan with no AI"
+                },
+                {
+                  "text": "\"Create plan\" mode that runs the full agent team"
+                },
+                {
+                  "text": "\"Build it yourself\" mode to pick your own venue and menus and see the quote and checks update live"
+                },
+                {
+                  "text": "Itemized quote with subtotal, 10% contingency, total and money left over"
+                },
+                {
+                  "text": "Editable agenda with validation of times, the event window and overlaps"
+                },
+                {
+                  "text": "Live estimate bar showing the lowest possible cost against your budget"
+                },
+                {
+                  "text": "Light and dark themes, and print or save as PDF"
+                },
+                {
+                  "text": "Six built-in test scenarios, including impossible ones (venue too small, no availability, too much equipment requested)"
+                },
+                {
+                  "text": "Every run is logged with every tool call, delegation and the final report, as evidence of how the plan was reached"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stack",
+          "title": "Tech stack",
+          "icon": "uil-layer-group",
+          "blocks": [
+            {
+              "type": "rows",
+              "items": [
+                {
+                  "label": "Language",
+                  "value": "Python 3.11+"
+                },
+                {
+                  "label": "AI agents",
+                  "value": "CrewAI (hierarchical process, manager agent, custom tools)"
+                },
+                {
+                  "label": "LLM",
+                  "value": "Google Gemini (via LiteLLM model IDs)"
+                },
+                {
+                  "label": "Backend and API",
+                  "value": "FastAPI with interactive API docs, served by Uvicorn"
+                },
+                {
+                  "label": "Frontend",
+                  "value": "Plain HTML, CSS and JavaScript in a single page, with no framework"
+                },
+                {
+                  "label": "Data",
+                  "value": "CSV and JSON datasets (12 venues, 9 catering packages, 9 equipment records)"
+                },
+                {
+                  "label": "Tooling",
+                  "value": "uv for dependency management, python-dotenv for configuration"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shows",
+          "title": "What this project shows",
+          "nav": false,
+          "blocks": [
+            {
+              "type": "points",
+              "items": [
+                {
+                  "text": "Designing agentic AI systems with delegation, tools and guardrails"
+                },
+                {
+                  "text": "Combining LLM reasoning with deterministic validation, so results can be verified"
+                },
+                {
+                  "text": "Building an API-first backend with background jobs and live progress polling"
+                },
+                {
+                  "text": "Writing a clean, accessible interface without a front-end framework"
+                },
+                {
+                  "text": "Auditability: structured logs that prove what each agent did"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "added": "2026-11-18"
     },
     {
       "id": "hybrid-rag-eval",
