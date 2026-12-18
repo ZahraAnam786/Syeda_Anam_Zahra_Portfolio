@@ -44,7 +44,8 @@ The token is only sent to `api.github.com`. Without it, `admin.html` cannot chan
 - `data/projects.json` holds all projects (newest first), each with its sections and blocks.
 - `assets/img/projects/<project>/` holds screenshots uploaded from the admin page (resized to 1600px wide).
   The original pictures stay in `assets/img/`.
-- `project.html?id=<project>` is the one template page for every project.
+- `project.html?id=<project>` is the one template page for every project. Its screenshots open in a full-screen
+  viewer (click to zoom, arrows or swipe for the next one, Esc to close), built in `assets/js/projects.js`.
 - `data/site.json` holds all the other home page content (edited in the admin "Site content" tab).
   `index.html` is an empty shell: `assets/js/site.js` draws the menu, hero, About, Skills, Experience, Contact and
   the footer (the footer on project pages too) from it, and `assets/js/projects.js` draws the project panel and
