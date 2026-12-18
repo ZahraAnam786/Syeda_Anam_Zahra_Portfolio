@@ -438,6 +438,22 @@ button {
     display: none;
   }
 
+  /* A soft fade on the side where more links are hidden (main.js sets these classes) */
+  .nav_list.fade-end {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+  }
+
+  .nav_list.fade-start {
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 3rem), transparent);
+    mask-image: linear-gradient(to left, #000 calc(100% - 3rem), transparent);
+  }
+
+  .nav_list.fade-start.fade-end {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+  }
+
   .nav_toggle,
   .nav_close,
   .nav_icon {
@@ -690,10 +706,10 @@ button {
 .stack--one .frame--a { left: 10%; top: 14%; width: 80%; }
 
 /* Three frames: the newest project's light and dark screens, then the next project's first screen. */
-.stack--three { aspect-ratio: 1 / 1.25; }
-.stack--three .frame--a { left: -3%; top: 2%; width: 74%; z-index: 1; }
-.stack--three .frame--b { right: -3%; top: 28%; width: 74%; z-index: 2; }
-.stack--three .frame--c { left: 4%; top: 62%; width: 82%; z-index: 3; }
+.stack--three { aspect-ratio: 1 / 1.05; }
+.stack--three .frame--a { left: -3%; top: 1%; width: 74%; z-index: 1; }
+.stack--three .frame--b { right: -3%; top: 25%; width: 74%; z-index: 2; }
+.stack--three .frame--c { left: 4%; top: 55%; width: 82%; z-index: 3; }
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(28px); }
@@ -1560,14 +1576,24 @@ button {
 .feature_title {
   font-family: var(--font-display);
   font-weight: var(--fw-extrabold);
-  font-size: var(--fs-3xl);
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-display);
   color: #fff;
 }
 
+/* Six lines at most: the project page has the full story */
 .feature_text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+  overflow: hidden;
   color: rgba(255, 255, 255, .88);
+}
+
+.feature .chip--more {
+  border-style: dashed;
 }
 
 .feature .chip {
@@ -1656,7 +1682,13 @@ button {
   letter-spacing: var(--ls-tight);
 }
 
+/* Three lines at most: the card is a teaser, the project page has the full story */
 .card_text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
   color: var(--muted);
 }
 
@@ -2183,6 +2215,229 @@ a.ccard:hover {
   transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform .3s ease-out, box-shadow .3s;
   will-change: transform;
+}
+
+/*==================== SCREENSHOT VIEWER (projects.js) ====================*/
+/* The "Enlarge" button covers the whole screenshot; its badge shows on hover or focus, always on touch screens */
+.shot_zoom {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: var(--sp-3);
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.shot_zoom:focus-visible {
+  outline-offset: -4px;
+  border-radius: 0 0 var(--r-md) var(--r-md);
+}
+
+.shot_zoom_badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: .35rem .7rem;
+  border-radius: 999px;
+  background: rgba(23, 19, 46, .78);
+  color: #fff;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .2s, transform .2s;
+}
+
+.shot_zoom_badge svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.shot_zoom:hover .shot_zoom_badge,
+.shot_zoom:focus-visible .shot_zoom_badge {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .shot_zoom_badge {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The page behind does not scroll while the viewer is open */
+.has-lightbox {
+  overflow: hidden;
+}
+
+.lightbox {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0B0919;
+  color: #F0EEFA;
+}
+
+.lightbox::backdrop {
+  background: transparent;
+}
+
+.lightbox[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  animation: lightbox-in .18s ease-out;
+}
+
+@keyframes lightbox-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lightbox_bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--page-pad);
+}
+
+.lightbox_caption {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lightbox_count {
+  flex: none;
+  font-size: var(--fs-xs);
+  color: #ABA6C8;
+  font-variant-numeric: tabular-nums;
+}
+
+.lightbox_btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 var(--sp-3);
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: var(--r-md);
+  background: transparent;
+  color: #fff;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  transition: background-color .2s;
+}
+
+.lightbox_btn:hover {
+  background: rgba(255, 255, 255, .12);
+}
+
+.lightbox_btn svg,
+.lightbox_nav svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.lightbox_close {
+  padding: 0;
+}
+
+@media (max-width: 639px) {
+  .lightbox_btn_text {
+    display: none;
+  }
+
+  .lightbox_btn {
+    padding: 0;
+  }
+}
+
+.lightbox_stage {
+  display: grid;
+  /* One column as wide as the screen, so max-width: 100% on the picture means the screen, not the picture */
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--page-pad) var(--sp-5);
+}
+
+/* Fitted: the whole picture on screen (screen height minus the top bar and the bottom gap). Click it to zoom in. */
+.lightbox_img {
+  max-width: 100%;
+  max-height: calc(100vh - 4.25rem - var(--sp-5));
+  max-height: calc(100dvh - 4.25rem - var(--sp-5));
+  border-radius: var(--r-sm);
+  background: #fff;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .7);
+  cursor: zoom-in;
+}
+
+/* Zoomed: projects.js sets the width; the picture scrolls inside the stage */
+.lightbox.is-zoomed .lightbox_stage {
+  display: block;
+}
+
+.lightbox.is-zoomed .lightbox_img {
+  max-width: none;
+  max-height: none;
+  height: auto;
+  margin: 0 auto;
+  cursor: zoom-out;
+}
+
+.lightbox_nav {
+  position: fixed;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 50%;
+  background: rgba(23, 19, 46, .8);
+  color: #fff;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background-color .2s;
+}
+
+.lightbox_nav:hover {
+  background: rgba(91, 63, 214, .9);
+}
+
+.lightbox_nav[hidden] {
+  display: none;
+}
+
+.lightbox_nav--prev {
+  left: var(--sp-3);
+}
+
+.lightbox_nav--next {
+  right: var(--sp-3);
 }
 
 /*==================== SCROLLBAR ====================*/
