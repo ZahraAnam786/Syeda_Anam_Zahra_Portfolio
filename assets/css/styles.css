@@ -2493,3 +2493,11 @@ a.ccard:hover {
     display: none;
   }
 }
+
+/* Mobile and tablet: hide the screenshot collage (Home) and the SAZ circle (About). Desktop keeps both. */
+@media (max-width: 959px) {
+  .hero_grid > .stack,
+  .about_grid > .avatar {
+    display: none;
+  }
+}
