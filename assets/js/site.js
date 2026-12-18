@@ -31,7 +31,7 @@
   var DEFAULT_LABELS = {
     about: 'About', skills: 'Skills', experience: 'Experience', portfolio: 'Projects', contact: 'Contact',
     seeProjects: 'See my projects', downloadCv: 'Download CV', tabWork: 'Work', tabEdu: 'Education',
-    footerNote: 'Built with plain HTML, CSS and JavaScript.'
+    footerNote: ''
   };
   var SECTION_ORDER = ['about', 'skills', 'experience', 'portfolio', 'contact'];
 
@@ -655,7 +655,7 @@
       pnav.setAttribute('aria-label', 'Project pages');
       pnav.appendChild(el('p', 'footer_head', site.labels.portfolio));
       var plist = el('ul');
-      projects.forEach(function (project) {
+      projects.slice(0, 5).forEach(function (project) {
         var li = el('li');
         var a = el('a', null, project.title);
         a.href = 'project.html?id=' + encodeURIComponent(project.id);
@@ -687,7 +687,7 @@
     out.appendChild(grid);
 
     var bar = el('div', 'container footer_bar');
-    bar.appendChild(el('p', null, '© ' + new Date().getFullYear() + ' ' + site.profile.name + '. All rights reserved.'));
+    bar.appendChild(el('p', null, '© 2027 ' + site.profile.name + '. All rights reserved.'));
     if (site.labels.footerNote) bar.appendChild(el('p', null, site.labels.footerNote));
     out.appendChild(bar);
     return out;
