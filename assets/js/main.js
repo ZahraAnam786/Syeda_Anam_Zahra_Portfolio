@@ -81,13 +81,52 @@
     });
   }
 
+  /*==================== MENU THAT SCROLLS SIDEWAYS ====================*/
+  // On wide screens a long menu (project pages with many sections) scrolls in one row.
+  // Fade the side where more links are hidden, keep the active link in view, and let a mouse wheel scroll it.
+  var navList = $('.nav_list');
+
+  function navOverflow() {
+    return navList ? navList.scrollWidth - navList.clientWidth : 0;
+  }
+
+  function updateNavFade() {
+    if (!navList) return;
+    var max = navOverflow();
+    var x = navList.scrollLeft;
+    navList.classList.toggle('fade-start', max > 2 && x > 2);
+    navList.classList.toggle('fade-end', max > 2 && x < max - 2);
+  }
+
+  function revealLink(link) {
+    if (!navList || !link || navOverflow() <= 2) return;
+    var list = navList.getBoundingClientRect();
+    var box = link.getBoundingClientRect();
+    if (box.left >= list.left + 24 && box.right <= list.right - 24) return;
+    navList.scrollTo({
+      left: navList.scrollLeft + box.left - list.left - (list.width - box.width) / 2,
+      behavior: reduceMotion ? 'auto' : 'smooth'
+    });
+  }
+
+  if (navList) {
+    navList.addEventListener('scroll', updateNavFade, { passive: true });
+    navList.addEventListener('wheel', function (event) {
+      if (navOverflow() <= 2 || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      event.preventDefault();
+      navList.scrollLeft += event.deltaY;
+    }, { passive: false });
+  }
+
   /*==================== ACTIVE LINK WHILE SCROLLING ====================*/
   var sections = $$('section[id]');
   var links = $$('.nav_link');
 
   function setActive(id) {
     links.forEach(function (link) {
-      link.classList.toggle('active-link', link.getAttribute('href') === '#' + id);
+      var on = link.getAttribute('href') === '#' + id;
+      link.classList.toggle('active-link', on);
+      if (on) revealLink(link);
     });
   }
 
@@ -200,6 +239,7 @@
   function onResize() {
     trunks.forEach(layoutTrunk);
     update();
+    updateNavFade();
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });

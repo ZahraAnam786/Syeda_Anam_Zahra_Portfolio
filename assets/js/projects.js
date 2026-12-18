@@ -131,7 +131,7 @@
     body.appendChild(el('span', 'pill', 'Latest project'));
     body.appendChild(el('h3', 'feature_title', project.title));
     body.appendChild(el('p', 'feature_text', project.summary));
-    body.appendChild(chips(project.tech || [], false));
+    body.appendChild(chips(project.tech || [], false, 5));   // the project page lists every technology
     var link = el('a', 'btn btn-light', 'See the project');
     link.href = linkOverride || pageUrl(project);
     body.appendChild(link);
@@ -146,7 +146,13 @@
 
     var visual = el('div', 'card_visual');
     var covers = coverOf(project);
-    if (covers.length) visual.appendChild(coverFrame(covers[0], project));
+    if (covers.length) {
+      // A cover label such as "Light theme" says nothing on its own, so the card's frame shows the project name.
+      var cover = {};
+      Object.keys(covers[0]).forEach(function (k) { cover[k] = covers[0][k]; });
+      cover.label = project.title;
+      visual.appendChild(coverFrame(cover, project));
+    }
     card.appendChild(visual);
 
     var body = el('div', 'card_body');
@@ -254,6 +260,202 @@
     return out;
   }
 
+  /*==================== PROJECT PAGE: SCREENSHOT VIEWER ====================*/
+  // Screenshots on the page are small, so each one gets an "Enlarge" button that opens a full-screen viewer.
+  // In the viewer: click the picture to zoom in or out, arrows or a swipe go to the next one, Esc closes it.
+  var ICON = {
+    zoom: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4M11 8v6M8 11h6',
+    close: 'M6 6l12 12M18 6 6 18',
+    prev: 'M15 5l-7 7 7 7',
+    next: 'M9 5l7 7-7 7',
+    open: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'
+  };
+
+  function svgIcon(d) {
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    var path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', 'currentColor');
+    path.setAttribute('stroke-width', '2');
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('stroke-linejoin', 'round');
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function iconButton(className, label, d) {
+    var button = el('button', className);
+    button.type = 'button';
+    button.setAttribute('aria-label', label);
+    button.appendChild(svgIcon(d));
+    return button;
+  }
+
+  function buildViewer(shots) {
+    var root = document.documentElement;
+    var dialog = el('dialog', 'lightbox');
+    dialog.setAttribute('aria-labelledby', 'lightbox-caption');
+
+    var bar = el('div', 'lightbox_bar');
+    var caption = el('p', 'lightbox_caption');
+    caption.id = 'lightbox-caption';
+    caption.setAttribute('aria-live', 'polite');
+    var count = el('span', 'lightbox_count');
+    var full = el('a', 'lightbox_btn');
+    full.target = '_blank';
+    full.rel = 'noopener';
+    full.setAttribute('aria-label', 'Open full size in a new tab');
+    full.appendChild(svgIcon(ICON.open));
+    full.appendChild(el('span', 'lightbox_btn_text', 'Full size'));
+    var close = iconButton('lightbox_btn lightbox_close', 'Close', ICON.close);
+    bar.appendChild(caption);
+    bar.appendChild(count);
+    bar.appendChild(full);
+    bar.appendChild(close);
+
+    var stage = el('div', 'lightbox_stage');
+    var img = el('img', 'lightbox_img');
+    img.decoding = 'async';
+    stage.appendChild(img);
+
+    var prev = iconButton('lightbox_nav lightbox_nav--prev', 'Previous screenshot', ICON.prev);
+    var next = iconButton('lightbox_nav lightbox_nav--next', 'Next screenshot', ICON.next);
+    dialog.appendChild(bar);
+    dialog.appendChild(stage);
+    dialog.appendChild(prev);
+    dialog.appendChild(next);
+    document.body.appendChild(dialog);
+
+    var single = shots.length < 2;
+    prev.hidden = single;
+    next.hidden = single;
+    count.hidden = single;
+    var current = 0;
+    var opener = null;
+    var zoomed = false;
+
+    // Zoomed in: about 2.5 times the fitted size, but never larger than the picture itself.
+    // The point that was clicked stays under the pointer.
+    function setZoom(on, x, y) {
+      if (on === zoomed) return;
+      if (on) {
+        var box = img.getBoundingClientRect();
+        if (!box.width || !img.naturalWidth) return;
+        var fx = (x - box.left) / box.width;
+        var fy = (y - box.top) / box.height;
+        var width = Math.min(img.naturalWidth, Math.max(box.width * 2.5, stage.clientWidth));
+        if (width <= box.width * 1.05) return;   // already shown at full size
+        zoomed = true;
+        dialog.classList.add('is-zoomed');
+        img.style.width = Math.round(width) + 'px';
+        var area = stage.getBoundingClientRect();
+        stage.scrollLeft = fx * img.offsetWidth - (x - area.left);
+        stage.scrollTop = fy * img.offsetHeight - (y - area.top);
+      } else {
+        zoomed = false;
+        dialog.classList.remove('is-zoomed');
+        img.style.width = '';
+        stage.scrollLeft = 0;
+        stage.scrollTop = 0;
+      }
+    }
+
+    function show(i) {
+      current = (i + shots.length) % shots.length;
+      var shot = shots[current];
+      setZoom(false);
+      img.src = shot.src;
+      img.alt = shot.alt;
+      caption.textContent = shot.caption;
+      count.textContent = (current + 1) + ' / ' + shots.length;
+      full.href = shot.src;
+      if (!single) {
+        new Image().src = shots[(current + 1) % shots.length].src;
+        new Image().src = shots[(current - 1 + shots.length) % shots.length].src;
+      }
+    }
+
+    function open(i, from) {
+      opener = from || null;
+      show(i);
+      root.classList.add('has-lightbox');
+      dialog.showModal();
+      close.focus();
+    }
+
+    dialog.addEventListener('close', function () {
+      root.classList.remove('has-lightbox');
+      setZoom(false);
+      if (opener) opener.focus();
+    });
+    close.addEventListener('click', function () { dialog.close(); });
+    prev.addEventListener('click', function () { show(current - 1); });
+    next.addEventListener('click', function () { show(current + 1); });
+    img.addEventListener('click', function (event) { setZoom(!zoomed, event.clientX, event.clientY); });
+    // A click on the dark area around the picture closes the viewer.
+    stage.addEventListener('click', function (event) { if (event.target === stage) dialog.close(); });
+
+    dialog.addEventListener('keydown', function (event) {
+      if (single || zoomed) return;   // when zoomed in, the arrow keys scroll the picture
+      if (event.key === 'ArrowLeft') { event.preventDefault(); show(current - 1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); show(current + 1); }
+    });
+
+    // Swipe left or right on a phone. Ignored while zoomed in or pinch-zoomed, so panning still works.
+    var startX = null;
+    var startY = 0;
+    stage.addEventListener('touchstart', function (event) {
+      var pinched = window.visualViewport && window.visualViewport.scale > 1.01;
+      if (single || zoomed || pinched || event.touches.length !== 1) { startX = null; return; }
+      startX = event.touches[0].clientX;
+      startY = event.touches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener('touchend', function (event) {
+      if (startX === null) return;
+      var touch = event.changedTouches[0];
+      var dx = touch.clientX - startX;
+      var dy = touch.clientY - startY;
+      startX = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(dx < 0 ? current + 1 : current - 1);
+    });
+
+    return { open: open };
+  }
+
+  function addScreenshotViewer(host) {
+    // Browsers without <dialog> keep the plain pictures.
+    if (typeof HTMLDialogElement !== 'function' || !('showModal' in HTMLDialogElement.prototype)) return;
+    var shots = [];
+    var viewer = null;
+    Array.prototype.forEach.call(host.querySelectorAll('.shots .frame'), function (frame) {
+      var box = frame.querySelector('.shot');
+      var img = box && box.querySelector('img');
+      if (!img || !img.getAttribute('src')) return;
+      var label = frame.querySelector('.frame_label');
+      var caption = label ? label.textContent : '';
+      var index = shots.length;
+      shots.push({ src: img.getAttribute('src'), alt: img.alt, caption: caption });
+
+      var button = el('button', 'shot_zoom');
+      button.type = 'button';
+      button.setAttribute('aria-label', 'Enlarge screenshot: ' + caption);
+      var badge = el('span', 'shot_zoom_badge');
+      badge.appendChild(svgIcon(ICON.zoom));
+      badge.appendChild(document.createTextNode('Enlarge'));
+      button.appendChild(badge);
+      button.addEventListener('click', function () {
+        if (!viewer) viewer = buildViewer(shots);   // built on first use
+        viewer.open(index, button);
+      });
+      box.appendChild(button);
+    });
+  }
+
   // Sections that get a link in the top menu. The menu only appears when there are at least 3.
   function navSections(project) {
     var list = (project.sections || []).filter(function (s) { return s.nav !== false && s.id && s.title; });
@@ -339,6 +541,7 @@
       var meta = document.querySelector('meta[name="description"]');
       if (meta) meta.setAttribute('content', project.summary);
       host.appendChild(detailNode(project));
+      addScreenshotViewer(host);
     }
     loadMainScript();   // after drawing, so the menu, scroll reveal and tilt see the new content
   }
