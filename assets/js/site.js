@@ -537,7 +537,7 @@
     var box = el('div', 'container');
     var panel = el('div', 'contact_panel');
     var main = el('div', 'contact_main');
-    main.appendChild(el('h2', 'contact_title', site.contact.title || 'Say hello'));
+    main.appendChild(el('h2', 'contact_title', site.contact.title || 'Say hi'));
     if (site.contact.lead) main.appendChild(el('p', 'contact_lead', site.contact.lead));
     if (email) {
       var row = el('div', 'mail_row');

@@ -352,7 +352,7 @@
     cg.appendChild(labeled(l, 'github', 'GitHub link', { type: 'url', placeholder: 'https://github.com/...' }));
     contact.body.appendChild(cg);
     var cg2 = el('div', 'grid2');
-    cg2.appendChild(labeled(site.contact, 'title', 'Contact heading', { max: 40, placeholder: 'Say hello' }));
+    cg2.appendChild(labeled(site.contact, 'title', 'Contact heading', { max: 40, placeholder: 'Say hi' }));
     cg2.appendChild(labeled(site.contact, 'lead', 'Contact text', { rows: 2 }));
     contact.body.appendChild(cg2);
     host.appendChild(contact.node);
@@ -487,7 +487,7 @@
       ['Phone (as people read it)', 'How the number looks on the page.', '0310-1495507', 'Contact card and footer', saved.links.phoneShown || 'none'],
       ['LinkedIn and GitHub links', 'The full link starting with https://', 'https://github.com/your-name', 'Icons at the top and in the footer, cards in Contact', brief((saved.links.linkedin || 'no LinkedIn') + ' | ' + (saved.links.github || 'no GitHub'), 110)],
       ['Location', 'City and country.', 'Lahore, Pakistan', 'Location card in Contact', saved.links.location || 'none'],
-      ['Contact heading and text', 'A short heading and one sentence.', 'Say hello / Have a project in mind? Send me an email.', 'Violet panel at the bottom', brief(saved.contact.title + ' / ' + saved.contact.lead)],
+      ['Contact heading and text', 'A short heading and one sentence.', 'Say hi / Have a project in mind? Send me an email.', 'Violet panel at the bottom', brief(saved.contact.title + ' / ' + saved.contact.lead)],
       ['Photo', 'A picture of your face (it is cut to a square).', 'photo.jpg', 'Circle in the About section. Empty = your initials', saved.about.photo ? saved.about.photo.replace('assets/img/', '') : 'none (initials shown)'],
       ['About paragraphs', 'One box per paragraph. The first one is bigger.', 'I use ASP.NET Core on the backend...', 'About section text', listBrief(saved.about.paragraphs, function (t) { return brief(t, 25); })],
       ['Numbers', 'A number, a sign after it, and a label.', '30  +  projects built', 'Big counting numbers in About', listBrief(saved.about.stats, function (x) { return x.value + x.suffix + ' ' + x.label; })],
