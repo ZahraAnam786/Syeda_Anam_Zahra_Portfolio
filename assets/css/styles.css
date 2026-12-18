@@ -2078,7 +2078,8 @@ a.ccard:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   gap: var(--sp-2) var(--sp-5);
   margin-top: var(--sp-7);
   padding-top: var(--sp-5);
