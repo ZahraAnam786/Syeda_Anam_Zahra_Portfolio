@@ -222,16 +222,24 @@
     return ul.children.length ? ul : null;
   }
 
-  // The two screenshots of the newest project (its "cover"), floating beside the text.
+  // One screenshot (the first "cover") from each of the first three projects, floating beside the text.
   function stackNode(projects) {
     var P = root && root.SAZProjects;
     if (!P || !P.coverOf || !projects.length) return null;
-    var project = projects[0];
-    var covers = P.coverOf(project);
-    if (!covers.length) return null;
-    var stack = el('div', covers.length > 1 ? 'stack' : 'stack stack--one');
-    covers.slice(0, 2).forEach(function (c, i) {
-      var frame = P.coverFrame(c, project, i === 0 ? 'frame--a' : 'frame--b');
+    var shown = [];
+    projects.slice(0, 3).forEach(function (project) {
+      var covers = P.coverOf(project);
+      if (!covers.length) return;
+      var first = {};
+      Object.keys(covers[0]).forEach(function (k) { first[k] = covers[0][k]; });
+      first.label = project.title; // "Web app" or "Light theme" would be unclear next to the other pictures
+      shown.push({ cover: first, project: project });
+    });
+    if (!shown.length) return null;
+    var kind = shown.length === 3 ? 'stack stack--three' : shown.length > 1 ? 'stack' : 'stack stack--one';
+    var stack = el('div', kind);
+    shown.forEach(function (item, i) {
+      var frame = P.coverFrame(item.cover, item.project, 'frame--' + 'abc'.charAt(i));
       frame.style.setProperty('--i', String(i));
       stack.appendChild(frame);
     });
