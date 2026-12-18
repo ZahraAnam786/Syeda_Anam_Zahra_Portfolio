@@ -1,6 +1,354 @@
 {
   "projects": [
     {
+      "id": "conversational-ai",
+      "title": "Conversational AI Voice Agent",
+      "summary": "A voice banking assistant built with LangChain, LangGraph and Google Gemini. Customers can type, send a voice message or talk hands-free in a live call. The agent asks for their full name and 13-digit CNIC, verifies them against a SQLite database through a tool, and tells them their balance. Replies stream in and are spoken from the first sentence, and the customer can interrupt the agent by talking over it.",
+      "lead": "A bank assistant you can talk to like a phone call. It verifies the customer by name and CNIC, reads out the balance, and stops speaking the moment you talk over it.",
+      "tech": [
+        "Python",
+        "LangChain",
+        "LangGraph",
+        "Google Gemini",
+        "FastAPI",
+        "SQLite",
+        "Web Audio API",
+        "HTML, CSS and JavaScript"
+      ],
+      "tint": "#A345D8",
+      "links": {
+        "live": "",
+        "code": ""
+      },
+      "cover": [
+        {
+          "src": "assets/img/projects/conversational-ai/02-desktop-recording.jpg",
+          "label": "Web app",
+          "crop": "plain",
+          "w": 1600,
+          "h": 1193,
+          "alt": "Voice Agent web app recording a voice message, with the animated orb, the chat and the Call, Talk and Stop buttons"
+        },
+        {
+          "src": "assets/img/projects/conversational-ai/06-mobile-views.jpg",
+          "label": "Mobile",
+          "crop": "plain",
+          "w": 1600,
+          "h": 1047,
+          "alt": "The Voice Agent on a phone: the start screen, a chat with the assistant and a live call"
+        }
+      ],
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Overview",
+          "sub": "What it does",
+          "icon": "uil-info-circle",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "This project is a conversational AI agent for one banking task: telling a customer their account balance. The customer can type, record a voice message, or start a hands-free call, and the assistant answers in text and speech."
+            },
+            {
+              "type": "p",
+              "text": "The assistant greets the customer and asks for their full name, then their 13-digit CNIC, one at a time. When the CNIC comes from speech, it reads the number back digit by digit and asks the customer to confirm. Then it calls a tool that looks the customer up in the database and returns the balance."
+            },
+            {
+              "type": "points",
+              "items": [
+                {
+                  "title": "Text chat",
+                  "text": "Type a message and the reply streams in word by word."
+                },
+                {
+                  "title": "Voice message",
+                  "text": "Record and send. Gemini turns the audio into text, and the agent answers it like a typed message."
+                },
+                {
+                  "title": "Live call",
+                  "text": "Hands-free mode. The page detects when you start and stop talking, so there is nothing to press."
+                },
+                {
+                  "title": "Spoken replies",
+                  "text": "Each reply is read aloud sentence by sentence while it is still being written, with the browser's voice or Gemini text-to-speech."
+                }
+              ]
+            },
+            {
+              "type": "shots",
+              "layout": "one",
+              "items": [
+                {
+                  "src": "assets/img/projects/conversational-ai/02-desktop-recording.jpg",
+                  "caption": "Recording a voice message",
+                  "alt": "Voice Agent web app while a voice message is being recorded, with the animated orb, the chat and the Call, Talk and Stop buttons",
+                  "w": 1600,
+                  "h": 1193,
+                  "crop": "plain"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "app",
+          "title": "The web app",
+          "sub": "Desktop and phone",
+          "icon": "uil-mobile-android",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The interface is a single page built around an animated orb that shows what the assistant is doing: ready, listening, hearing you, thinking or speaking. Under each reply it shows how long the first word and the whole answer took. The same page works on desktop and phone screens."
+            },
+            {
+              "type": "shots",
+              "layout": "grid",
+              "items": [
+                {
+                  "src": "assets/img/projects/conversational-ai/01-desktop-idle.jpg",
+                  "caption": "Ready to talk",
+                  "alt": "Voice Agent start screen on desktop with the orb, a text box and the Call, Talk and Stop buttons",
+                  "w": 1100,
+                  "h": 820,
+                  "crop": "plain"
+                },
+                {
+                  "src": "assets/img/projects/conversational-ai/02-desktop-recording.jpg",
+                  "caption": "Recording a voice message",
+                  "alt": "Voice Agent on desktop while a voice message is being recorded",
+                  "w": 1600,
+                  "h": 1193,
+                  "crop": "plain"
+                }
+              ]
+            },
+            {
+              "type": "shots",
+              "layout": "grid",
+              "items": [
+                {
+                  "src": "assets/img/projects/conversational-ai/06-mobile-views.jpg",
+                  "caption": "On a phone: start screen, chat and live call",
+                  "alt": "Three phone screens of the Voice Agent: the start screen, a chat with the assistant, and a hands-free call in progress",
+                  "w": 1600,
+                  "h": 1047,
+                  "crop": "plain"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "agent",
+          "title": "The agent",
+          "sub": "LangChain, LangGraph and one tool",
+          "icon": "uil-robot",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The agent is built with LangChain's create_agent on top of LangGraph, with Gemini as the model. A LangGraph checkpointer keeps a separate history for every conversation, so many customers can talk to it at the same time."
+            },
+            {
+              "type": "points",
+              "items": [
+                {
+                  "title": "One tool, check_balance",
+                  "text": "The model may only call it once it has both the name and the CNIC. Any balance in a reply must come from the tool, never from the model."
+                },
+                {
+                  "title": "Forgiving name match",
+                  "text": "Names are compared with a similarity score, so a small speech recognition slip such as Aisha and Ayesha still matches. The CNIC must match exactly."
+                },
+                {
+                  "title": "Any CNIC format",
+                  "text": "35202 1111111 1, 3520211111111 and 35202-1111111-1 are all accepted. A number without 13 digits is treated as a mishearing, not as a failed attempt."
+                },
+                {
+                  "title": "Three languages",
+                  "text": "The assistant replies in the language the customer uses: English, Urdu or Roman Urdu."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "security",
+          "title": "Security rules",
+          "sub": "Enforced in code, not only in the prompt",
+          "icon": "uil-shield-check",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The prompt tells the model how to behave, but the rules that protect an account are written in Python, so the model cannot talk its way around them:"
+            },
+            {
+              "type": "points",
+              "items": [
+                {
+                  "text": "Wrong details always get the same message, so the agent never reveals whether the name or the CNIC was wrong."
+                },
+                {
+                  "text": "Three failed attempts lock verification, both for that conversation and for that CNIC across all conversations."
+                },
+                {
+                  "text": "Blocked and closed accounts are reported as such, and their balance is never given."
+                },
+                {
+                  "text": "ATM PINs are stored only as salted PBKDF2 hashes (200,000 rounds), and no query ever returns them."
+                },
+                {
+                  "text": "The agent never asks for a PIN, card number, password or OTP, and warns the customer not to share one."
+                },
+                {
+                  "text": "All database queries use parameters, and the table has CHECK constraints on the CNIC format, the balance and the status."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "voice",
+          "title": "Voice pipeline",
+          "sub": "Low latency and talk-over",
+          "icon": "uil-microphone",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "In a voice conversation every second of waiting is noticed, so the reply is streamed and spoken as early as possible:"
+            },
+            {
+              "type": "points",
+              "items": [
+                {
+                  "title": "Streaming replies",
+                  "text": "The FastAPI backend sends the answer token by token as Server-Sent Events."
+                },
+                {
+                  "title": "Speaking from the first sentence",
+                  "text": "A sentence splitter cuts the streaming text into sentences, and each one is spoken as soon as it is complete."
+                },
+                {
+                  "title": "Voice activity detection",
+                  "text": "In a call, the page compares loudness in the speech range (100 to 3,800 Hz) with a noise floor that adapts to the room, to tell when you start and stop talking."
+                },
+                {
+                  "title": "Talking over the agent",
+                  "text": "Speaking over the assistant for about a third of a second stops it. Closing the stream also cancels the request to Gemini. The Stop button and the Esc key do the same."
+                },
+                {
+                  "title": "Audio in the browser",
+                  "text": "Recordings are converted to 16 kHz WAV in the browser with the Web Audio API before they are sent for transcription."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "api",
+          "title": "API and quality",
+          "icon": "uil-server",
+          "blocks": [
+            {
+              "type": "points",
+              "items": [
+                {
+                  "text": "FastAPI endpoints for transcription, chat, streaming chat, text-to-speech and resetting a conversation"
+                },
+                {
+                  "text": "Request validation with Pydantic, including message length, session ID and a 10 MB limit on audio"
+                },
+                {
+                  "text": "Clear messages when the Gemini quota runs out, including when to try again"
+                },
+                {
+                  "text": "The same agent also runs in a terminal and in a desktop window built with customtkinter"
+                },
+                {
+                  "text": "23 automated tests with pytest covering accounts, PIN hashing, verification, lockout and the API"
+                },
+                {
+                  "text": "Models, voice, host, port and database path are set in a .env file"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stack",
+          "title": "Tech stack",
+          "icon": "uil-layer-group",
+          "blocks": [
+            {
+              "type": "rows",
+              "items": [
+                {
+                  "label": "Language",
+                  "value": "Python 3.11+"
+                },
+                {
+                  "label": "AI agent",
+                  "value": "LangChain (create_agent, tool calling) and LangGraph (checkpointer for memory per conversation)"
+                },
+                {
+                  "label": "LLM",
+                  "value": "Google Gemini Flash-Lite through langchain-google-genai, with a minimal thinking level for speed"
+                },
+                {
+                  "label": "Speech",
+                  "value": "Gemini speech-to-text through the google-genai SDK. Spoken replies with the browser's speech synthesis or Gemini text-to-speech"
+                },
+                {
+                  "label": "Backend",
+                  "value": "FastAPI, Uvicorn, Pydantic, Server-Sent Events"
+                },
+                {
+                  "label": "Database",
+                  "value": "SQLite, with PINs stored as salted PBKDF2 hashes"
+                },
+                {
+                  "label": "Frontend",
+                  "value": "Plain HTML, CSS and JavaScript modules with no framework, MediaRecorder and the Web Audio API"
+                },
+                {
+                  "label": "Other clients",
+                  "value": "Terminal version (sounddevice) and desktop window (customtkinter)"
+                },
+                {
+                  "label": "Testing",
+                  "value": "pytest, httpx"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shows",
+          "title": "What this project shows",
+          "nav": false,
+          "blocks": [
+            {
+              "type": "points",
+              "items": [
+                {
+                  "text": "Building a tool-calling AI agent with LangChain and LangGraph, with memory per conversation"
+                },
+                {
+                  "text": "Putting security rules in code (lockout, identical error messages, hashed PINs) instead of trusting the prompt"
+                },
+                {
+                  "text": "Designing for voice: streaming, sentence-by-sentence speech and interruption to keep the wait short"
+                },
+                {
+                  "text": "Full-stack delivery: a FastAPI backend, a responsive web app, a terminal client and a desktop client"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "added": "2026-12-18"
+    },
+    {
       "id": "multi-agent-planner",
       "title": "Multi-Agent Event Planning Assistant",
       "summary": "A multi-agent event planner built with CrewAI and Google Gemini. An Event Manager agent delegates to four specialists (venue, catering, budget and schedule). The agents work through search tools, and plain Python code re-checks the final plan. It comes with a FastAPI backend and a responsive web interface with light and dark modes.",
@@ -279,6 +627,410 @@
         }
       ],
       "added": "2026-11-18"
+    },
+    {
+      "id": "hybrid-rag-eval",
+      "title": "Hybrid RAG with Systematic Evaluation",
+      "summary": "A question-answering system that combines BM25 keyword search and dense embedding search in ChromaDB, merges them with reciprocal rank fusion, and answers with Gemini while citing the exact sentences it used. It runs on the HotpotQA dataset, and users can also upload their own PDFs, Word files and images. The focus is evaluation: tests that show which stage loses the evidence, from chunking to generation.",
+      "lead": "A RAG system that cites its sources and measures where it fails. When an answer is wrong, the evaluation shows which stage lost the evidence: chunking, embeddings, retrieval, fusion or context assembly.",
+      "tech": [
+        "Python",
+        "FastAPI",
+        "ChromaDB",
+        "BM25",
+        "Sentence Transformers",
+        "Google Gemini",
+        "SQLite",
+        "Docker"
+      ],
+      "tint": "#D6409F",
+      "links": {
+        "live": "",
+        "code": ""
+      },
+      "cover": [
+        {
+          "src": "assets/img/projects/hybrid-rag/cover-search-trace-light-1440.jpg",
+          "label": "Light theme",
+          "crop": "plain",
+          "w": 1440,
+          "h": 677,
+          "alt": "Hybrid RAG web app showing the search trace, with keyword, combined and meaning rankings side by side and the cited chunk highlighted"
+        },
+        {
+          "src": "assets/img/projects/hybrid-rag/02-answer-with-citations-dark-1440.jpg",
+          "label": "Dark theme",
+          "crop": "plain",
+          "w": 1440,
+          "h": 900,
+          "alt": "The same Hybrid RAG answer screen in the dark theme"
+        }
+      ],
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Overview",
+          "sub": "What it does",
+          "icon": "uil-info-circle",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Most RAG demos stop at \"it answers\". This project asks a harder question: when an answer is wrong, which stage lost the evidence? It is a question-answering application for multi-hop questions (HotpotQA), where the answer needs facts from more than one article."
+            },
+            {
+              "type": "p",
+              "text": "A user asks a question and gets a short answer plus the exact sentences that support it. If the retrieved text does not contain the answer, the system says so instead of guessing."
+            },
+            {
+              "type": "points",
+              "items": [
+                {
+                  "title": "Two searches in parallel",
+                  "text": "BM25 finds chunks that share the question's words. A bge-small embedding model stored in ChromaDB finds chunks with a similar meaning."
+                },
+                {
+                  "title": "Rank fusion",
+                  "text": "The two top-20 lists are merged with reciprocal rank fusion (k = 60) and the best five chunks go to the model."
+                },
+                {
+                  "title": "Cited answers",
+                  "text": "Gemini returns structured JSON with the answer and the sentence IDs it relied on, or an abstention."
+                },
+                {
+                  "title": "Full request log",
+                  "text": "Every request stores both rankings, the fused ranking, the exact prompt context, the answer, the citations and the timing, so any failure can be traced."
+                }
+              ]
+            },
+            {
+              "type": "shots",
+              "layout": "one",
+              "items": [
+                {
+                  "src": "assets/img/projects/hybrid-rag/01-home-light.jpg",
+                  "caption": "Start screen: conversations, search source, file upload and example questions",
+                  "alt": "Hybrid RAG start screen with a conversation list, a choice of search source (my documents, HotpotQA corpus or both), a file drop area and example questions",
+                  "w": 1600,
+                  "h": 1000,
+                  "crop": "plain"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "answers",
+          "title": "Answers with citations",
+          "sub": "Every claim points to a sentence",
+          "icon": "uil-comment-alt-check",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Each answer carries numbered source footnotes. The evidence panel lists the cited sentences, highlights them, and shows whether the keyword search, the meaning search or both found each one."
+            },
+            {
+              "type": "shots",
+              "layout": "grid",
+              "items": [
+                {
+                  "src": "assets/img/projects/hybrid-rag/02-answer-with-citations-light.jpg",
+                  "caption": "Answer with cited sentences (light theme)",
+                  "alt": "An answer to who was born first, Brooklyn Decker or Andy Roddick, with two cited sentences found by both searches",
+                  "w": 1600,
+                  "h": 1000,
+                  "crop": "plain"
+                },
+                {
+                  "src": "assets/img/projects/hybrid-rag/02-answer-with-citations-dark.jpg",
+                  "caption": "Answer with cited sentences (dark theme)",
+                  "alt": "The same answer with cited sentences in the dark theme",
+                  "w": 1600,
+                  "h": 1000,
+                  "crop": "plain"
+                }
+              ]
+            },
+            {
+              "type": "shots",
+              "layout": "grid",
+              "items": [
+                {
+                  "src": "assets/img/projects/hybrid-rag/01-home-light.jpg",
+                  "caption": "Start screen (light theme)",
+                  "alt": "Hybrid RAG start screen in the light theme",
+                  "w": 1600,
+                  "h": 1000,
+                  "crop": "plain"
+                },
+                {
+                  "src": "assets/img/projects/hybrid-rag/01-home-dark.jpg",
+                  "caption": "Start screen (dark theme)",
+                  "alt": "Hybrid RAG start screen in the dark theme",
+                  "w": 1600,
+                  "h": 1000,
+                  "crop": "plain"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "trace",
+          "title": "Search trace and exact context",
+          "sub": "See how each chunk was found",
+          "icon": "uil-search-alt",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The search trace draws three rankings side by side: keyword (BM25), combined (rank fusion) and meaning (ChromaDB). Lines join the same chunk across the rankings, cited chunks are highlighted, and a dashed line marks the cut-off for what was sent to the model. This makes it easy to see when one search pulls good evidence down."
+            },
+            {
+              "type": "shots",
+              "layout": "grid",
+              "items": [
+                {
+                  "src": "assets/img/projects/hybrid-rag/03-search-trace-light.jpg",
+                  "caption": "Search trace (light theme)",
+                  "alt": "Three columns ranking the same chunks by keyword search, rank fusion and meaning search, with lines joining each chunk and cited chunks highlighted",
+                  "w": 1600,
+                  "h": 1000,
+                  "crop": "plain"
+                },
+                {
+                  "src": "assets/img/projects/hybrid-rag/03-search-trace-dark.jpg",
+                  "caption": "Search trace (dark theme)",
+                  "alt": "The search trace in the dark theme",
+                  "w": 1600,
+                  "h": 1000,
+                  "crop": "plain"
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "The Exact context tab shows the precise text the language model received, in order, so nothing about the prompt is hidden."
+            },
+            {
+              "type": "shots",
+              "layout": "grid",
+              "items": [
+                {
+                  "src": "assets/img/projects/hybrid-rag/04-exact-context-light.jpg",
+                  "caption": "Exact context (light theme)",
+                  "alt": "The exact chunks of text sent to the language model, each starting with its sentence ID",
+                  "w": 1600,
+                  "h": 1000,
+                  "crop": "plain"
+                },
+                {
+                  "src": "assets/img/projects/hybrid-rag/04-exact-context-dark.jpg",
+                  "caption": "Exact context (dark theme)",
+                  "alt": "The exact context tab in the dark theme",
+                  "w": 1600,
+                  "h": 1000,
+                  "crop": "plain"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "uploads",
+          "title": "Your own documents",
+          "sub": "Upload and ask",
+          "icon": "uil-file-upload-alt",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Besides the HotpotQA corpus, users can upload PDF, Word, text, Markdown, CSV, HTML and image files and ask questions about them. Uploads go into a private per-session ChromaDB index that is never mixed into the evaluated corpus unless the user picks \"Both\". Images and scanned PDFs are read by Gemini. Conversations are saved in SQLite and can be deleted from the interface."
+            },
+            {
+              "type": "shots",
+              "layout": "grid",
+              "items": [
+                {
+                  "src": "assets/img/projects/hybrid-rag/05-upload-your-documents-light.jpg",
+                  "caption": "Question answered from an uploaded file (light theme)",
+                  "alt": "A question about annual leave answered from an uploaded sample policy file, with the two supporting sentences highlighted",
+                  "w": 1600,
+                  "h": 1000,
+                  "crop": "plain"
+                },
+                {
+                  "src": "assets/img/projects/hybrid-rag/05-upload-your-documents-dark.jpg",
+                  "caption": "Question answered from an uploaded file (dark theme)",
+                  "alt": "The uploaded-file answer in the dark theme",
+                  "w": 1600,
+                  "h": 1000,
+                  "crop": "plain"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "evaluation",
+          "title": "Evaluation",
+          "sub": "Where evidence is lost",
+          "icon": "uil-chart-line",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "The project's main contribution is a set of evaluation scripts, one per pipeline stage, on 100 development questions from a reproducible HotpotQA sample (200 questions, fixed seed, 100 for development and 100 held out). Results are written to files and shown live on the Evaluation page."
+            },
+            {
+              "type": "points",
+              "items": [
+                {
+                  "title": "Chunking",
+                  "text": "Three-sentence chunks with one sentence of overlap found 76.5% of the required evidence in the top five, against 64.5% for single sentences."
+                },
+                {
+                  "title": "Embeddings",
+                  "text": "bge-small ranked a gold chunk above a distractor 93.4% of the time, against 85.6% for all-MiniLM-L6."
+                },
+                {
+                  "title": "Retrieval and fusion",
+                  "text": "Dense search alone had all the evidence in the top five for 70% of questions, and the hybrid ranking for 62%. The weaker keyword branch pushed some evidence below the cut-off. I report this as found and propose weighted fusion as the fix."
+                },
+                {
+                  "title": "Context assembly",
+                  "text": "At the chosen setting (top 5 chunks, 1,200-token budget) no question lost a required fact."
+                }
+              ]
+            },
+            {
+              "type": "shots",
+              "layout": "grid",
+              "items": [
+                {
+                  "src": "assets/img/projects/hybrid-rag/06-evaluation-results-light.jpg",
+                  "caption": "Evaluation results (light theme)",
+                  "alt": "Evaluation page with tables for chunking, embedding models, retrieval and fusion, and context assembly",
+                  "w": 1600,
+                  "h": 1733,
+                  "crop": "plain"
+                },
+                {
+                  "src": "assets/img/projects/hybrid-rag/06-evaluation-results-dark.jpg",
+                  "caption": "Evaluation results (dark theme)",
+                  "alt": "The evaluation page in the dark theme",
+                  "w": 1600,
+                  "h": 1733,
+                  "crop": "plain"
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": "The next stage covers generation with and without gold evidence, the end-to-end held-out run, an LLM judge checked against human scoring, and evaluation through the deployed API."
+            }
+          ]
+        },
+        {
+          "id": "api",
+          "title": "API and quality",
+          "icon": "uil-server",
+          "blocks": [
+            {
+              "type": "points",
+              "items": [
+                {
+                  "text": "FastAPI service with a health check, retrieval-only and question-answering endpoints, file upload and per-session isolation"
+                },
+                {
+                  "text": "Validated requests that return HTTP 422 on bad input, with interactive API docs"
+                },
+                {
+                  "text": "24 automated tests covering data integrity, fusion logic, the API, uploads and history"
+                },
+                {
+                  "text": "A frozen configuration file shared by the offline tests and the API, so evaluation and production use the same settings"
+                },
+                {
+                  "text": "Chroma search checked against exact brute-force cosine search: 99.75% mean top-20 overlap and 100% top-1 agreement"
+                },
+                {
+                  "text": "Dockerfile that pre-computes the embedding index at build time"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "stack",
+          "title": "Tech stack",
+          "icon": "uil-layer-group",
+          "blocks": [
+            {
+              "type": "rows",
+              "items": [
+                {
+                  "label": "Language",
+                  "value": "Python"
+                },
+                {
+                  "label": "Retrieval",
+                  "value": "rank_bm25 (BM25), sentence-transformers with BAAI/bge-small-en-v1.5 and all-MiniLM-L6-v2, ChromaDB (cosine HNSW), reciprocal rank fusion"
+                },
+                {
+                  "label": "Generation",
+                  "value": "Google Gemini Flash-Lite through the google-genai SDK, JSON-schema structured output, response caching and retries"
+                },
+                {
+                  "label": "Evaluation",
+                  "value": "HotpotQA metrics (exact match, F1), citation precision and recall, tiktoken token counting, pytest"
+                },
+                {
+                  "label": "Backend",
+                  "value": "FastAPI, Uvicorn, Pydantic"
+                },
+                {
+                  "label": "Storage",
+                  "value": "ChromaDB for vectors, SQLite for conversation history, JSON and JSONL result files"
+                },
+                {
+                  "label": "File reading",
+                  "value": "pypdf for PDFs, Word .docx read from its XML, Gemini vision for images and scanned pages"
+                },
+                {
+                  "label": "Frontend",
+                  "value": "Plain HTML, CSS and JavaScript with no framework, SVG for the search trace, light and dark themes"
+                },
+                {
+                  "label": "Deployment",
+                  "value": "Docker"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shows",
+          "title": "What this project shows",
+          "nav": false,
+          "blocks": [
+            {
+              "type": "points",
+              "items": [
+                {
+                  "text": "Building a RAG pipeline end to end: chunking, hybrid retrieval, fusion, context assembly and cited generation"
+                },
+                {
+                  "text": "Measuring each stage instead of only the final answer, and reporting results that go against the design"
+                },
+                {
+                  "text": "Making AI answers verifiable with sentence-level citations and a full request log"
+                },
+                {
+                  "text": "Shipping the system as an API and a web interface that real users can try with their own files"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "added": "2026-12-04"
     },
     {
       "id": "event-planner",

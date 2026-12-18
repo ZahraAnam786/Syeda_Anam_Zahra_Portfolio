@@ -1,22 +1,22 @@
 {
   "meta": {
-    "title": "Syeda Anam Zahra | Full-Stack Developer",
-    "description": "Syeda Anam Zahra is a full-stack developer in Lahore. She builds web apps with ASP.NET Core, Angular and React, and AI apps with RAG, LLM agents, LangChain, LangGraph and CrewAI."
+    "title": "Syeda Anam Zahra | AI Full-Stack Developer",
+    "description": "Syeda Anam Zahra is an AI full-stack developer in Lahore. She builds web apps with ASP.NET Core, Angular and React, and AI-powered apps with RAG, LLM agents, LangChain, LangGraph and CrewAI."
   },
   "profile": {
     "name": "Syeda Anam Zahra",
-    "role": "Full-stack developer in Lahore",
+    "role": "AI full-stack developer in Lahore",
     "buildPrefix": "I build",
     "words": [
-      "web apps",
+      "AI-powered web apps",
+      "RAG applications",
+      "AI agents",
       "REST APIs",
-      "real-time systems",
-      "admin dashboards",
-      "AI agents"
+      "admin dashboards"
     ],
-    "lead": "I have 3+ years of experience with ASP.NET Core, Angular and React. I also build AI apps with RAG, LLM function calling, agents (LangChain, LangGraph, CrewAI) and fine-tuning.",
+    "lead": "I am an AI full-stack developer with 3+ years of experience in ASP.NET Core, Angular and React, and hands-on experience building RAG applications, LLM agents and generative AI features inside real web apps.",
     "cv": "assets/pdf/Resume-SyedaAnamZahra-AI.pdf",
-    "footerText": "Full-stack developer in Lahore, Pakistan. Web apps with ASP.NET Core, Angular and React, and AI apps with agents and RAG."
+    "footerText": "AI full-stack developer in Lahore, Pakistan. Web apps with ASP.NET Core, Angular and React, and AI apps with RAG and agents."
   },
   "links": {
     "email": "zahraanam55555@gmail.com",
@@ -39,7 +39,10 @@
     "RabbitMQ",
     "AWS",
     "Docker",
-    "RAG",
+    "RAG applications",
+    "Vector databases",
+    "Generative AI",
+    "Agentic AI",
     "LLM agents",
     "LangChain",
     "LangGraph",
@@ -49,9 +52,9 @@
   "about": {
     "photo": "",
     "paragraphs": [
-      "I use ASP.NET Core on the backend, Angular or React on the frontend, and SQL Server or PostgreSQL for data. I work with clean architecture patterns like CQRS, Minimal APIs and layered design.",
-      "I write code that is easy to maintain, I tune database queries, and I work well in agile teams. I also handle CI/CD and deployments on AWS.",
-      "Alongside this, I build AI apps with RAG, LLM function calling, agents and vector databases, using LangChain, LangGraph and CrewAI. I also fine-tune models. I trained in machine learning, deep learning and generative AI through NAVTTC, Corvit and Huawei."
+      "I am an AI full-stack developer with 3+ years of experience. I build web apps with ASP.NET Core, Angular or React, and SQL Server or PostgreSQL, using clean architecture (CQRS, Minimal APIs), and add generative AI, RAG and LLM agents.",
+      "I build RAG applications that answer from your own documents, agentic AI with LangChain, LangGraph and CrewAI, and LLM function calling. I connect them to ASP.NET Core APIs and Angular or React apps, so the AI is a real product feature, not a separate demo.",
+      "I tune SQL queries, handle CI/CD, Docker and AWS deployments, and work well in agile teams. I trained in machine learning, deep learning and generative AI through NAVTTC, Corvit and Huawei, and I also fine-tune models."
     ],
     "stats": [
       {
@@ -160,7 +163,7 @@
     {
       "icon": "uil-processor",
       "title": "AI and generative AI",
-      "sub": "RAG, agents, LangChain, LangGraph, CrewAI",
+      "sub": "Generative AI, agentic AI, RAG, LangChain, LangGraph, CrewAI",
       "open": true,
       "items": [
         "Python",
@@ -170,8 +173,11 @@
         "Neural Networks",
         "scikit-learn",
         "LLMs",
+        "Generative AI",
+        "Agentic AI",
         "Prompt engineering",
-        "RAG",
+        "RAG applications",
+        "Vector databases",
         "Function calling",
         "AI agents",
         "Fine-tuning",
